@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Minesweeper</h1>
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark mode">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </header>
+
+        <main>
+            <div class="controls-panel card">
+                <div class="difficulty-selector">
+                    <label for="difficulty">Difficulty:</label>
+                    <select id="difficulty">
+                        <option value="beginner">Beginner (9x9, 10 mines)</option>
+                        <option value="intermediate">Intermediate (16x16, 40 mines)</option>
+                        <option value="expert">Expert (30x16, 99 mines)</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                
+                <div id="custom-controls" class="custom-controls hidden">
+                    <div class="input-group">
+                        <label for="custom-rows">Rows:</label>
+                        <input type="number" id="custom-rows" min="5" max="50" value="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="custom-cols">Cols:</label>
+                        <input type="number" id="custom-cols" min="5" max="50" value="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="custom-mines">Mines:</label>
+                        <input type="number" id="custom-mines" min="1" max="999" value="15">
+                    </div>
+                </div>
+
+                <button id="new-game-btn" class="btn-primary">New Game</button>
+            </div>
+
+            <div class="game-container card">
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <span class="stat-label">Flags Left</span>
+                        <span id="flags-count" class="stat-value">10</span>
+                    </div>
+                    <div class="stat-box status-face" id="status-face">
+                        🙂
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Time</span>
+                        <span id="timer" class="stat-value">000</span>
+                    </div>
+                </div>
+
+                <div id="board" class="board"></div>
+            </div>
+
+            <div class="leaderboard-container card">
+                <h2>Leaderboard</h2>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-tab="beginner">Beginner</button>
+                    <button class="tab-btn" data-tab="intermediate">Intermediate</button>
+                    <button class="tab-btn" data-tab="expert">Expert</button>
+                </div>
+                <div id="leaderboard-list" class="leaderboard-list">
+                    <!-- Leaderboard entries will be generated here -->
+                </div>
+            </div>
+        </main>
+
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content card">
+                <h2 id="modal-title">Game Over!</h2>
+                <p id="modal-message">You hit a mine.</p>
+                <div id="score-input" class="hidden">
+                    <p>New High Score! Enter your name:</p>
+                    <input type="text" id="player-name" placeholder="Your Name" maxlength="15">
+                </div>
+                <button id="modal-close-btn" class="btn-primary">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
